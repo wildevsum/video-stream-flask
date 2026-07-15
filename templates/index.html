@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2>Daftar Video</h2>
+        <p class="text-muted mb-0">
+            Semua video yang telah diunggah.
+        </p>
+    </div>
+
+    {% if session.get("user_id") %}
+    <a href="{{ url_for('video.upload') }}"
+       class="btn btn-primary">
+        Upload Video
+    </a>
+    {% endif %}
+
+</div>
+
+{% if videos %}
+
+<div class="row">
+
+    {% for video in videos %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow-sm h-100">
+
+            <!-- Thumbnail Default -->
+            <img src="https://placehold.co/600x340?text=Video"
+                 class="card-img-top"
+                 alt="Thumbnail">
+
+            <div class="card-body d-flex flex-column">
+
+                <h5 class="card-title">
+
+                    {{ video["title"] }}
+
+                </h5>
+
+                <p class="text-muted mb-1">
+
+                    Upload oleh
+
+                    <strong>
+
+                        {{ video["username"] }}
+
+                    </strong>
+
+                </p>
+
+                <p class="text-muted">
+
+                    {{ video["upload_date"] }}
+
+                </p>
+
+                <div class="mt-auto">
+
+                    <a href="{{ url_for('video.watch',
+                                        video_id=video['id']) }}"
+                       class="btn btn-primary w-100">
+
+                        Tonton Video
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-secondary">
+
+    Belum ada video yang diupload.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

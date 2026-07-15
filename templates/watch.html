@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <video
+                    width="100%"
+                    controls>
+
+                    <source
+                        src="{{ url_for('video.stream_video', filename=video['filename']) }}"
+                        type="video/mp4">
+
+                    Browser Anda tidak mendukung pemutaran video.
+
+                </video>
+
+                <hr>
+
+                <h3>
+
+                    {{ video["title"] }}
+
+                </h3>
+
+                <p class="text-muted mb-1">
+
+                    Upload oleh
+
+                    <strong>
+
+                        {{ video["username"] }}
+
+                    </strong>
+
+                </p>
+
+                <p class="text-muted">
+
+                    {{ video["upload_date"] }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="card shadow">
+
+    <div class="card-header">
+
+        <h5 class="mb-0">
+
+            Komentar
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        {% if session.get("user_id") %}
+
+        <form
+            action="{{ url_for('comment.add_comment', video_id=video['id']) }}"
+            method="POST">
+
+            <div class="mb-3">
+
+                <textarea
+                    name="comment"
+                    rows="3"
+                    class="form-control"
+                    placeholder="Tulis komentar..."
+                    required></textarea>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Kirim Komentar
+
+            </button>
+
+        </form>
+
+        <hr>
+
+        {% else %}
+
+        <div class="alert alert-warning">
+
+            Silakan login untuk memberikan komentar.
+
+        </div>
+
+        {% endif %}
+
+        {% if comments %}
+
+            {% for comment in comments %}
+
+            <div class="border rounded p-3 mb-3">
+
+                <strong>
+
+                    {{ comment["username"] }}
+
+                </strong>
+
+                <br>
+
+                <small class="text-muted">
+
+                    {{ comment["comment_date"] }}
+
+                </small>
+
+                <p class="mt-2 mb-0">
+
+                    {{ comment["comment"] }}
+
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="text-muted">
+
+                Belum ada komentar.
+
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

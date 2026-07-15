@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-5">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+
+                <h4 class="mb-0">
+
+                    Verifikasi OTP
+
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <p class="text-muted">
+
+                    Masukkan kode OTP yang telah dikirim ke email Anda.
+
+                </p>
+
+                <form method="POST">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Kode OTP
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="otp"
+                            class="form-control"
+                            maxlength="6"
+                            placeholder="Contoh: 123456"
+                            required>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100">
+
+                        Verifikasi
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="card-footer text-center">
+
+                <a href="{{ url_for('auth.resend_otp') }}">
+
+                    Kirim Ulang OTP
+
+                </a>
+
+                |
+
+                <a href="{{ url_for('auth.register') }}">
+
+                    Kembali
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

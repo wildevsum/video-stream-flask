@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+
+                <h4 class="mb-0">
+
+                    Upload Video
+
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Judul Video
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="title"
+                            class="form-control"
+                            placeholder="Masukkan judul video"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Pilih Video
+
+                        </label>
+
+                        <input
+                            type="file"
+                            name="video"
+                            class="form-control"
+                            accept=".mp4,.avi,.mov,.mkv"
+                            required>
+
+                        <div class="form-text">
+                            Format yang didukung: MP4, AVI, MOV, MKV
+                        </div>
+
+                    </div>
+
+                    <div class="d-grid">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary">
+
+                            Upload Video
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="card-footer">
+
+                <a href="{{ url_for('video.home') }}"
+                   class="btn btn-secondary">
+
+                    Kembali
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
